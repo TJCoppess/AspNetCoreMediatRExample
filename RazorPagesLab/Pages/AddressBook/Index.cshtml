@@ -25,7 +25,12 @@
 						</a>
 					</div>
 					<div class="col-md-2">
-						<a asp-page="Delete">Delete</a>
+						<!-- Added the entry.Id so we can identify which entry is being deleted -->
+						<!-- It might be beneficial to switch this to a form, and use POST to help prevent CSRF attacks, but that may also be out of the scope of this assignment -->
+						<a asp-page-handler="Delete" 
+							asp-route-id="@entry.Id">
+							Delete
+						</a>
 					</div>
 				</div>
 			</li>
